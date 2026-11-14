@@ -98,8 +98,9 @@
     const message = `السلام عليكم، أنا ${name}.\nرقم جوالي: ${phone}\nأرغب في حجز استشارة بخصوص: ${service}`;
 
     pushEvent('generate_lead', { service });
-    const win = window.open(waLink(message), '_blank', 'noopener');
-    if (!win) window.location.href = waLink(message);
+    const win = window.open(waLink(message), '_blank');
+    if (win) win.opener = null;
+    else window.location.href = waLink(message);
     status.textContent = 'تم فتح واتساب. أرسل الرسالة لإتمام طلبك.';
   });
 
