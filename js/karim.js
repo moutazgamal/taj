@@ -140,15 +140,4 @@
     dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
   }
 
-  /* ---------- Videos: load the YouTube player only when asked ---------- */
-  $$('.play').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const frame = document.createElement('iframe');
-      frame.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.yt}?autoplay=1&rel=0&playsinline=1`;
-      frame.title = btn.dataset.title;
-      frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
-      frame.allowFullscreen = true;
-      btn.replaceWith(frame);
-    });
-  });
 })();

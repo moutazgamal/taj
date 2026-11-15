@@ -1,11 +1,11 @@
 /* Dr. Karim Al-Qabbani page — extends style.css */
-.exp-card {
-  justify-self: center; width: min(100%, 360px); padding: clamp(28px, 4vw, 44px);
-  border: 1px solid var(--line-light); border-radius: 28px;
-  background: rgba(255, 255, 255, .05); text-align: center;
+.poster-wrap { position: relative; width: min(100%, 420px); justify-self: center; }
+.poster-wrap::before {
+  content: ""; position: absolute; inset: 0; border: 2px solid var(--mint); border-radius: 24px;
+  transform: translate(-16px, 16px);
 }
-.exp-num { font-family: var(--f-display); font-weight: 800; font-size: clamp(4.5rem, 12vw, 7rem); line-height: 1; color: var(--mint); }
-.exp-label { margin-top: 1rem; font-size: 1.1rem; line-height: 1.8; color: rgba(255, 255, 255, .88); }
+.poster { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 24px; overflow: hidden; background: var(--ink); cursor: zoom-in; aspect-ratio: 4 / 5; }
+.poster img { width: 100%; height: 100%; object-fit: cover; }
 
 .about-wide { max-width: 52rem; }
 .about-wide p { margin-top: 1.1rem; }
