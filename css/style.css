@@ -302,3 +302,20 @@ button, input, select { font: inherit; }
   .hero-actions .btn { flex: 1 1 100%; }
   .cta-actions .btn { flex: 1 1 100%; }
 }
+
+/* ---------- Branches & schedule ---------- */
+.branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 3vw, 32px); }
+.branch {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem;
+  padding: clamp(20px, 3vw, 32px); border-radius: 24px; background: var(--mist);
+}
+.branch h3 { font-size: 1.4rem; }
+.schedule { width: 100%; border-collapse: collapse; background: #fff; border-radius: 16px; overflow: hidden; }
+.schedule th, .schedule td { padding: .8rem 1rem; text-align: start; border-bottom: 1px solid var(--line); }
+.schedule thead th { background: var(--ink); color: #fff; font-family: var(--f-display); font-weight: 600; font-size: .95rem; }
+.schedule tbody th { font-family: var(--f-display); font-weight: 600; color: var(--ink); }
+.schedule tbody tr:last-child > * { border-bottom: 0; }
+.branch-addr { display: flex; gap: .6rem; align-items: flex-start; line-height: 1.7; color: var(--text, #12262F); }
+.branch-addr svg { flex: none; width: 22px; height: 22px; margin-top: .25rem; color: var(--mint-deep); }
+.branch .btn { margin-top: auto; }
+@media (max-width: 760px) { .branches { grid-template-columns: 1fr; } }
