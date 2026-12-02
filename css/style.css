@@ -145,7 +145,7 @@ button, input, select { font: inherit; }
 .book-head h2 { font-size: 1.5rem; }
 .book-head p { color: var(--muted); font-size: .95rem; }
 
-.book-form { display: grid; grid-template-columns: 1fr 1fr 1.2fr auto; gap: 16px; align-items: start; }
+.book-form { display: grid; grid-template-columns: 1fr 1fr 1.1fr 1.1fr auto; gap: 16px; align-items: start; }
 .field label { display: block; margin-bottom: .35rem; font-weight: 600; font-size: .95rem; line-height: 1.8; }
 .field input, .field select {
   width: 100%; min-height: 52px; padding: .6rem .9rem;

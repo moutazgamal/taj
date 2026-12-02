@@ -53,6 +53,7 @@
       const digits = toLatinDigits(v).replace(/[\s\-().]/g, '').replace(/^\+/, '');
       return /^\d{8,15}$/.test(digits) ? '' : 'اكتب رقم جوال صحيح، مثل 05xxxxxxxx.';
     },
+    branch: (v) => (v ? '' : 'اختر الفرع.'),
     service: (v) => (v ? '' : 'اختر الخدمة المطلوبة.'),
   };
 
@@ -74,7 +75,7 @@
     return !message;
   };
 
-  ['name', 'phone', 'service'].forEach((key) => {
+  ['name', 'phone', 'branch', 'service'].forEach((key) => {
     const el = form.elements[key];
     el.addEventListener('blur', () => { if (el.value) check(el); });
     el.addEventListener('input', () => { if (el.hasAttribute('aria-invalid')) check(el); });
@@ -84,7 +85,7 @@
     event.preventDefault();
     status.textContent = '';
 
-    const fields = ['name', 'phone', 'service'].map((k) => form.elements[k]);
+    const fields = ['name', 'phone', 'branch', 'service'].map((k) => form.elements[k]);
     const results = fields.map(check);
     const firstInvalid = fields[results.indexOf(false)];
     if (firstInvalid) {
@@ -95,9 +96,10 @@
     const name = form.elements.name.value.trim();
     const phone = toLatinDigits(form.elements.phone.value).replace(/\s+/g, '');
     const service = form.elements.service.value;
-    const message = `السلام عليكم، أنا ${name}.\nرقم جوالي: ${phone}\nأرغب في حجز استشارة بخصوص: ${service}`;
+    const branch = form.elements.branch.value;
+    const message = `السلام عليكم، أنا ${name}.\nرقم جوالي: ${phone}\nالفرع: ${branch}\nأرغب في حجز استشارة بخصوص: ${service}`;
 
-    pushEvent('generate_lead', { service });
+    pushEvent('generate_lead', { service, branch });
     const win = window.open(waLink(message), '_blank');
     if (win) win.opener = null;
     else window.location.href = waLink(message);
