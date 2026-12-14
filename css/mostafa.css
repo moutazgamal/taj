@@ -11,7 +11,12 @@
 .about-wide p { margin-top: 1.1rem; }
 .about-kicker { margin-top: 1.4rem !important; font-family: var(--f-display); font-weight: 600; font-size: 1.25rem; color: var(--ink); }
 
+.cases-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.results-item { display: block; width: 100%; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: var(--ink); cursor: zoom-in; aspect-ratio: 630 / 354; }
+.results-item img { width: 100%; height: 100%; object-fit: cover; }
+.section-head p + p { margin-top: .6rem; }
 
+@media (max-width: 600px) { .cases-grid { grid-template-columns: 1fr; } }
 
 .points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
 .points li { padding: 1rem 1.2rem; border-inline-start: 4px solid var(--mint); border-radius: 12px; background: #fff; box-shadow: 0 2px 14px rgb(10 52 71 / .08); }
